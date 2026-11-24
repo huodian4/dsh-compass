@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Compass",
+    "description": "Ask a second model what the running session is doing — on track, off track, or blocked — without interrupting it.",
+    "detail": "docs/DETAIL.md"
+  }
+}

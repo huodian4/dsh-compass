@@ -1,0 +1,5 @@
+# Compass rows. `config` is optional; the schema in index.js accepts an empty object.
+- insert:
+    - id: compass
+      name: dsh-compass
+      config: {}

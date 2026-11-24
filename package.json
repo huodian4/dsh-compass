@@ -1,0 +1,58 @@
+{
+  "name": "dsh-compass",
+  "version": "0.3.0",
+  "private": false,
+  "description": "A side-channel self-check button for DeepSeek Harness: ask a second model what the running session is doing — on track, off track, or blocked — without interrupting it.",
+  "license": "MIT",
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "cordis",
+    "plugin",
+    "ui",
+    "summary",
+    "self-check"
+  ],
+  "type": "module",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "docs",
+    "icon.svg",
+    "README.md",
+    "README.zh.md",
+    "LICENSE"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-conversation"
+      ]
+    }
+  },
+  "engines": {
+    "node": ">=20.3.0"
+  },
+  "author": "huodian4",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/huodian4/dsh-compass.git"
+  },
+  "homepage": "https://github.com/huodian4/dsh-compass",
+  "bugs": {
+    "url": "https://github.com/huodian4/dsh-compass/issues"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "工作自检",
+    "description": "旁路问一次模型：当前任务做到哪、有没有跑偏、有没有卡住，不打断正在进行的工作。",
+    "detail": "docs/DETAIL.zh.md"
+  }
+}
