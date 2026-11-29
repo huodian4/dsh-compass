@@ -1,0 +1,248 @@
+<!doctype html>
+<!--
+  Source of docs/screenshot.png.
+  The .ww-* rules come from the plugin's own CSS (extracted out of client.js by render.mjs),
+  so the panel looks like the real one. The composer around the button is an approximation of
+  the DSH composer, and the content below is sample data, not a real session.
+  Regenerate with: node docs/mockup/render.mjs
+-->
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>Compass — screenshot source</title>
+<link rel="stylesheet" href="panel.css">
+<style>
+  :root {
+    color-scheme: dark;
+    --dsw-alias-bg-base: #16171a;
+    --dsw-alias-bg-layer-1: #1f2025;
+    --dsw-alias-bg-layer-2: #26272d;
+    --dsw-alias-bg-overlay: #2a2b31;
+    --dsw-alias-border-l1: rgba(255, 255, 255, 0.10);
+    --dsw-alias-border-l2: rgba(255, 255, 255, 0.18);
+    --dsw-alias-brand-primary: #4d6bfe;
+    --dsw-alias-label-primary: #e9eaec;
+    --dsw-alias-label-secondary: #9aa0a8;
+    --dsw-alias-state-error-primary: #f25a5a;
+    --dsw-alias-state-idle-primary: #6b7280;
+    --dsw-alias-state-success-primary: #22c55e;
+    --dsw-alias-state-warn-primary: #f59e0b;
+    --dsw-specific-sidebar-fill: #1b1c20;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    width: 100vw; height: 100vh; overflow: hidden;
+    background: var(--dsw-alias-bg-base);
+    color: var(--dsw-alias-label-primary);
+    font: 400 14px/1.6 "Segoe UI", "Microsoft YaHei", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .shell { display: flex; height: 100vh; }
+  .side {
+    width: 232px; flex: 0 0 auto; padding: 18px 14px;
+    background: var(--dsw-specific-sidebar-fill);
+    border-right: 1px solid var(--dsw-alias-border-l1);
+  }
+  .side-brand { display: flex; align-items: center; gap: 8px; font-weight: 600; margin-bottom: 18px; }
+  .side-brand i {
+    width: 18px; height: 18px; border-radius: 6px; display: inline-block;
+    background: linear-gradient(135deg, #4d6bfe, #8b5cf6);
+  }
+  .side-new {
+    display: block; width: 100%; padding: 7px 10px; margin-bottom: 16px;
+    border: 1px solid var(--dsw-alias-border-l1); border-radius: 8px;
+    background: var(--dsw-alias-bg-layer-1); color: var(--dsw-alias-label-primary);
+    font-size: 13px; text-align: left;
+  }
+  .side-label { font-size: 11.5px; color: var(--dsw-alias-label-secondary); margin: 0 0 8px 2px; }
+  .side-item {
+    display: block; padding: 6px 8px; border-radius: 7px; font-size: 13px;
+    color: var(--dsw-alias-label-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .side-item[data-active='true'] { background: var(--dsw-alias-bg-layer-2); color: var(--dsw-alias-label-primary); }
+
+  .main { flex: 1 1 auto; display: flex; flex-direction: column; min-width: 0; }
+  .crumb {
+    flex: 0 0 auto; height: 46px; display: flex; align-items: center; gap: 8px;
+    padding: 0 20px; border-bottom: 1px solid var(--dsw-alias-border-l1);
+    font-size: 13px; color: var(--dsw-alias-label-secondary);
+  }
+  .crumb b { color: var(--dsw-alias-label-primary); font-weight: 600; }
+  .chat { flex: 1 1 auto; padding: 26px 28px 0; overflow: hidden; }
+  .msg { display: flex; gap: 10px; margin-bottom: 22px; }
+  .avatar {
+    width: 24px; height: 24px; flex: 0 0 auto; border-radius: 7px;
+    background: var(--dsw-alias-bg-layer-2); display: grid; place-items: center;
+    font-size: 11px; color: var(--dsw-alias-label-secondary);
+  }
+  .msg-body { font-size: 13.5px; max-width: 640px; }
+  .msg-body .muted { color: var(--dsw-alias-label-secondary); }
+
+  .step {
+    display: flex; align-items: center; gap: 9px; width: fit-content;
+    margin: 6px 0; padding: 5px 10px; border-radius: 8px;
+    border: 1px solid var(--dsw-alias-border-l1); background: var(--dsw-alias-bg-layer-1);
+    font: 12px/1.6 "Cascadia Mono", Consolas, monospace; color: var(--dsw-alias-label-secondary);
+  }
+  .step b { color: var(--dsw-alias-label-primary); font-weight: 600; }
+  .step .bad { color: var(--dsw-alias-state-error-primary); }
+  .step .ok { color: var(--dsw-alias-state-success-primary); }
+  .composer-wrap { flex: 0 0 auto; padding: 12px 28px 22px; }
+  .composer {
+    max-width: 720px; margin: 0 auto;
+    border: 1px solid var(--dsw-alias-border-l1); border-radius: 14px;
+    background: var(--dsw-alias-bg-layer-1);
+    box-shadow: 0 1px 0 rgba(255,255,255,0.03) inset;
+    padding: 12px 12px 8px;
+  }
+  .composer-text { min-height: 46px; font-size: 13.5px; color: var(--dsw-alias-label-secondary); padding: 2px 4px; }
+  .composer-row { display: flex; align-items: center; gap: 2px; }
+  .composer-row .spacer { flex: 1 1 auto; }
+  .tool {
+    width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center;
+    border: none; background: transparent; border-radius: 8px;
+    color: var(--dsw-alias-label-secondary); padding: 0;
+  }
+  .send {
+    width: 28px; height: 28px; margin-left: 4px; border-radius: 9px; border: none;
+    background: var(--dsw-alias-brand-primary); color: #fff;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .hint-line { max-width: 720px; margin: 8px auto 0; font-size: 11.5px; color: var(--dsw-alias-label-secondary); text-align: center; }
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="side">
+    <div class="side-brand"><i></i>DeepSeek Harness</div>
+    <button class="side-new">＋ 新建会话</button>
+    <p class="side-label">今天</p>
+    <span class="side-item" data-active="true">把首页改成深色，并修好构建</span>
+    <span class="side-item">整理实验数据的分组表格</span>
+    <span class="side-item">给插件补一份英文文档</span>
+    <p class="side-label">昨天</p>
+    <span class="side-item">检查质粒序列里的酶切位点</span>
+    <span class="side-item">把报告导出成 Word</span>
+  </aside>
+
+  <div class="main">
+    <div class="crumb"><b>把首页改成深色，并修好构建</b> · 主工作区</div>
+
+    <div class="chat">
+      <div class="msg">
+        <div class="avatar">成</div>
+        <div class="msg-body">帮我把首页改成深色，顺便把构建修好。</div>
+      </div>
+      <div class="msg">
+        <div class="avatar">◆</div>
+        <div class="msg-body">
+          先看一下样式文件的结构。<br>
+          <span class="muted">已读取 src/app.css、src/theme.css，正在替换硬编码颜色…</span>
+        </div>
+      </div>
+      <div class="msg">
+        <div class="avatar">◆</div>
+        <div class="msg-body">
+          <div class="step"><b>glob</b> **/*.css <span class="ok">2 个文件</span></div>
+          <div class="step"><b>edit</b> src/app.css <span class="ok">-18 +18</span></div>
+          <div class="step"><b>bash</b> pnpm build <span class="bad">exit 1</span></div>
+          构建挂了，先看下是缺依赖还是版本冲突。
+        </div>
+      </div>
+    </div>
+
+    <div class="composer-wrap">
+      <div class="composer">
+        <div class="composer-text">输入消息，或按 / 查看命令…</div>
+        <div class="composer-row">
+          <button class="tool" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M10 4v12M4 10h12"/></svg>
+          </button>
+          <span class="spacer"></span>
+          <!-- The Compass trigger, exactly as registered into conversation.input.right -->
+          <button type="button" class="ww-trigger" data-running="true" data-ready="true" data-severity="normal"
+                  title="自检当前进度 · 正常 · 进行中" aria-label="旁路读取会话记录，不打断当前工作">
+            <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"
+                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 10h3l2-4.5L11 15l2-5h4"></path>
+              <circle cx="10" cy="10" r="8.3" opacity="0.35"></circle>
+            </svg>
+            <span class="ww-dot" data-severity="normal" aria-hidden="true"></span>
+          </button>
+          <button class="tool" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M10 3.5v9M6.5 7l3.5-3.5L13.5 7M4 15h12"/></svg>
+          </button>
+          <button class="send" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 16V5M5.5 9.5L10 5l4.5 4.5"/></svg>
+          </button>
+        </div>
+      </div>
+      <p class="hint-line">旁边的脉冲图标就是 Compass：点一下旁路自检，不打断正在跑的任务。</p>
+    </div>
+  </div>
+</div>
+
+<!-- Floating panel, same DOM shape and classes as Panel() renders. Sample data. -->
+<section class="ww-panel" role="region" aria-label="工作自检" aria-busy="false" style="right: 28px; top: 34px;">
+  <div class="ww-head">
+    <div class="ww-head-text">
+      <div class="ww-title">工作自检</div>
+      <div class="ww-sub">旁路读取会话记录，不打断当前工作</div>
+    </div>
+    <button type="button" class="ww-icon" title="设置" aria-label="设置">
+      <svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+        <circle cx="10" cy="10" r="2.6"></circle>
+        <path d="M10 2.6v2.2M10 15.2v2.2M2.6 10h2.2M15.2 10h2.2M4.8 4.8l1.6 1.6M13.6 13.6l1.6 1.6M15.2 4.8l-1.6 1.6M6.4 13.6l-1.6 1.6" stroke-linecap="round"></path>
+      </svg>
+    </button>
+    <button type="button" class="ww-icon" title="关闭" aria-label="关闭">
+      <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
+        <path d="M2 2l10 10M12 2L2 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path>
+      </svg>
+    </button>
+  </div>
+
+  <div class="ww-chips">
+    <span class="ww-chip" data-tone="run"><b>进行中</b></span>
+    <span class="ww-chip">轮次 <b>2</b></span>
+    <span class="ww-chip">工具调用 <b>17</b></span>
+    <span class="ww-chip" data-tone="fail">失败 <b>1</b></span>
+    <span class="ww-chip"><b>deepseek-flash</b></span>
+    <span class="ww-chip">耗时 <b>38s</b></span>
+    <span class="ww-chip" data-tone="normal"><b>正常</b></span>
+    <span class="ww-chip">生成于 <b>14:32</b></span>
+  </div>
+
+  <div class="ww-body" aria-live="off">
+    <div class="ww-sec" data-kind="doing">
+      <div class="ww-sec-title">正在做什么</div>
+      <div class="ww-sec-body">在把首页改成深色：硬编码颜色已换成主题变量，正在调导航栏和卡片。</div>
+    </div>
+    <div class="ww-sec" data-kind="progress">
+      <div class="ww-sec-title">进度与下一步</div>
+      <div class="ww-sec-body">3 个组件已改完，还剩 2 个弹窗；之后跑 pnpm build 验证。</div>
+    </div>
+    <div class="ww-sec" data-kind="drift">
+      <div class="ww-sec-title">是否跑偏</div>
+      <div class="ww-sec-body">正常 —— 与「深色 + 修好构建」一致，没有动无关模块。</div>
+    </div>
+    <div class="ww-sec" data-kind="problems">
+      <div class="ww-sec-title">遇到的问题</div>
+      <div class="ww-sec-body">build 缺一个 devDependency，正在确认是没装全还是版本冲突。</div>
+    </div>
+    <div class="ww-sec" data-kind="correction">
+      <div class="ww-sec-title">纠正建议</div>
+      <div class="ww-sec-body">先确认依赖装全再改代码；再失败就把完整报错贴出来。</div>
+      <div class="ww-sec-actions"><button type="button" class="ww-btn">填入输入框</button></div>
+    </div>
+  </div>
+
+  <div class="ww-foot">
+    <span class="ww-note" style="color: var(--dsw-alias-label-secondary)">示例数据</span>
+    <button type="button" class="ww-btn">复制</button>
+    <button type="button" class="ww-btn">重新自检</button>
+  </div>
+</section>
+</body>
+</html>
