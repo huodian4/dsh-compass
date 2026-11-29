@@ -39,29 +39,6 @@
     -webkit-font-smoothing: antialiased;
   }
   .shell { display: flex; height: 100vh; }
-  .side {
-    width: 232px; flex: 0 0 auto; padding: 18px 14px;
-    background: var(--dsw-specific-sidebar-fill);
-    border-right: 1px solid var(--dsw-alias-border-l1);
-  }
-  .side-brand { display: flex; align-items: center; gap: 8px; font-weight: 600; margin-bottom: 18px; }
-  .side-brand i {
-    width: 18px; height: 18px; border-radius: 6px; display: inline-block;
-    background: linear-gradient(135deg, #4d6bfe, #8b5cf6);
-  }
-  .side-new {
-    display: block; width: 100%; padding: 7px 10px; margin-bottom: 16px;
-    border: 1px solid var(--dsw-alias-border-l1); border-radius: 8px;
-    background: var(--dsw-alias-bg-layer-1); color: var(--dsw-alias-label-primary);
-    font-size: 13px; text-align: left;
-  }
-  .side-label { font-size: 11.5px; color: var(--dsw-alias-label-secondary); margin: 0 0 8px 2px; }
-  .side-item {
-    display: block; padding: 6px 8px; border-radius: 7px; font-size: 13px;
-    color: var(--dsw-alias-label-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-  }
-  .side-item[data-active='true'] { background: var(--dsw-alias-bg-layer-2); color: var(--dsw-alias-label-primary); }
-
   .main { flex: 1 1 auto; display: flex; flex-direction: column; min-width: 0; }
   .crumb {
     flex: 0 0 auto; height: 46px; display: flex; align-items: center; gap: 8px;
@@ -74,7 +51,7 @@
   .avatar {
     width: 24px; height: 24px; flex: 0 0 auto; border-radius: 7px;
     background: var(--dsw-alias-bg-layer-2); display: grid; place-items: center;
-    font-size: 11px; color: var(--dsw-alias-label-secondary);
+    font-size: 10px; color: var(--dsw-alias-label-secondary); letter-spacing: 0;
   }
   .msg-body { font-size: 13.5px; max-width: 640px; }
   .msg-body .muted { color: var(--dsw-alias-label-secondary); }
@@ -114,24 +91,13 @@
 </head>
 <body>
 <div class="shell">
-  <aside class="side">
-    <div class="side-brand"><i></i>DeepSeek Harness</div>
-    <button class="side-new">＋ 新建会话</button>
-    <p class="side-label">今天</p>
-    <span class="side-item" data-active="true">把首页改成深色，并修好构建</span>
-    <span class="side-item">整理实验数据的分组表格</span>
-    <span class="side-item">给插件补一份英文文档</span>
-    <p class="side-label">昨天</p>
-    <span class="side-item">检查质粒序列里的酶切位点</span>
-    <span class="side-item">把报告导出成 Word</span>
-  </aside>
 
   <div class="main">
     <div class="crumb"><b>把首页改成深色，并修好构建</b> · 主工作区</div>
 
     <div class="chat">
       <div class="msg">
-        <div class="avatar">成</div>
+        <div class="avatar" data-user="true">用户</div>
         <div class="msg-body">帮我把首页改成深色，顺便把构建修好。</div>
       </div>
       <div class="msg">

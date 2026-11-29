@@ -65,7 +65,7 @@ const args = [
   '--no-default-browser-check',
   '--disable-extensions',
   '--force-device-scale-factor=2',
-  '--window-size=1280,980',
+  '--window-size=1100,980',
   '--virtual-time-budget=4000',
   `--user-data-dir=${profile}`,
   `--screenshot=${out}`,
