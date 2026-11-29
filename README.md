@@ -1,14 +1,26 @@
 # Compass
 
-**[中文说明 →](README.zh.md)** · English
+<div align="center">
+  <b style="font-size: 1.15em;">A side-channel self-check for DeepSeek Harness: a button beside the composer that asks a second model what the running session is doing</b><br /><br />
+  <a href="https://github.com/huodian4/dsh-compass/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/huodian4/dsh-compass/actions/workflows/ci.yml/badge.svg" /></a>
+  <a href="https://github.com/huodian4/dsh-compass/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/huodian4/dsh-compass" /></a>
+  <a href="https://opensource.org/licenses/MIT"><img alt="License: MIT" src="https://img.shields.io/badge/License-MIT-yellow.svg" /></a>
+  <a href="https://github.com/huodian4/dsh-compass/releases"><img alt="Supported DSH versions: 0.2.2-rc.5+" src="https://img.shields.io/badge/DSH-0.2.2--rc.5%2B-4d6bfe" /></a>
+</div>
+
+<div align="center">
+  🌏 <a href="./README.zh.md">中文</a> · <a href="./README.md"><b>English</b></a>
+</div>
+
+<div align="center">
+  <img alt="The Compass panel open beside the composer of a running session" src="./docs/screenshot.png" width="100%" />
+  <br />
+  <sub>Sample data. The panel is drawn with the plugin's own CSS; the chat around it is a mock-up.</sub>
+</div>
 
 A side-channel self-check for DeepSeek Harness (DSH): one click asks a **second model call** what the
 running session is doing right now — what it is working on, how far it got, whether it looks off
 track, and what problems it hit — without touching the work in progress.
-
-![The Compass panel open beside the composer of a running session](docs/screenshot.png)
-
-*Sample data. The panel is drawn with the plugin's own CSS; the chat around it is a mock-up.*
 
 Long agent runs are opaque. You do not want to interrupt the model to ask "what are you doing?", and
 you do not want to wait for a turn to end to find out it went the wrong way ten tool calls ago.

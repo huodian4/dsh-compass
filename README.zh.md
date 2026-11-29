@@ -1,12 +1,24 @@
 # Compass · 工作自检
 
-**[English →](README.md)** · 中文
+<div align="center">
+  <b style="font-size: 1.15em;">DSH 输入框旁的自检按钮：点一下，让另一次模型告诉你当前任务在做什么、有没有跑偏、撞上了什么问题</b><br /><br />
+  <a href="https://github.com/huodian4/dsh-compass/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/huodian4/dsh-compass/actions/workflows/ci.yml/badge.svg" /></a>
+  <a href="https://github.com/huodian4/dsh-compass/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/huodian4/dsh-compass" /></a>
+  <a href="https://opensource.org/licenses/MIT"><img alt="License: MIT" src="https://img.shields.io/badge/License-MIT-yellow.svg" /></a>
+  <a href="https://github.com/huodian4/dsh-compass/releases"><img alt="支持 DSH 0.2.2-rc.5 及以上" src="https://img.shields.io/badge/DSH-0.2.2--rc.5%2B-4d6bfe" /></a>
+</div>
+
+<div align="center">
+  🌏 <a href="./README.zh.md"><b>中文</b></a> · <a href="./README.md">English</a>
+</div>
+
+<div align="center">
+  <img alt="Compass 浮层与输入框右侧的脉冲按钮" src="./docs/screenshot.png" width="100%" />
+  <br />
+  <sub>示例数据：浮层用的就是插件自己的 CSS，周围的对话是示意图。</sub>
+</div>
 
 在 DeepSeek Harness (DSH) 里，给正在干活的会话加一个「旁路自检」按钮：点一下，让**另一次模型调用**读一遍会话记录，告诉你它此刻在做什么、进度到哪、有没有跑偏、遇到了什么问题——**完全不打断正在进行的工作**。
-
-![Compass 浮层与输入框右侧的脉冲按钮](docs/screenshot.png)
-
-*示例数据：浮层用的就是插件自己的 CSS，周围的对话是示意图。*
 
 ## 为什么需要它
 
