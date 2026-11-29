@@ -49,6 +49,9 @@ in a small floating panel you can drag anywhere, close, refresh, or copy.
 Each check costs one extra model request (input: a tail of the transcript, capped; output: at most
 `maxOutputTokens`). The panel is display-only: nothing is written to the workspace or the session log.
 
+The interface itself is bilingual: it follows the DSH UI language, so a Chinese DSH shows Chinese
+labels with no separate build — and the answer language is a per-browser setting (auto / 中文 / English).
+
 ## Install
 
 ```bash
