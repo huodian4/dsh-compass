@@ -1,5 +1,7 @@
 # Compass
 
+**[中文说明 →](README.zh.md)** · English
+
 A side-channel self-check for DeepSeek Harness (DSH): one click asks a **second model call** what the
 running session is doing right now — what it is working on, how far it got, whether it looks off
 track, and what problems it hit — without touching the work in progress.

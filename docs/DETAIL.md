@@ -1,5 +1,7 @@
 # Compass
 
+**[中文说明 →](DETAIL.zh.md)** · English
+
 A button beside the composer that asks a **second, side-channel model call** to check the session:
 what it is doing, how far it got, whether it looks off track, what problems it hit, and — when it is
 off track — a correction you can put into the composer with one click.
